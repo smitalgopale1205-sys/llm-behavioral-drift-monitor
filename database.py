@@ -1,85 +1,95 @@
+
 """
 database.py
 -----------
-Responsible for all SQLite database work:
-- Creating the database and tables (if they do not already exist)
-- Saving a completed experiment and its individual responses
-- Loading experiment history
-- Loading a single experiment (used as a baseline for drift analysis)
-
-Keeping all database code in one file makes it easy to explain in a viva:
-"app.py never talks to SQLite directly, it always goes through database.py"
+Handles all PostgreSQL database operations using Supabase.
+- Creates experiments and responses tables
+- Saves completed experiments and individual responses
+- Loads experiment history
+- Loads a single experiment for baseline drift analysis
 """
 
-import sqlite3
+import os
 from datetime import datetime
 
-DB_PATH = "llm_monitor.db"
+import psycopg
+from psycopg.rows import dict_row
 
 
-def get_connection(db_path: str = DB_PATH) -> sqlite3.Connection:
-    """
-    Create (or open) the SQLite database file and return a connection.
-    check_same_thread=False is needed because Streamlit can call this
-    from different internal threads.
-    """
-    conn = sqlite3.connect(db_path, check_same_thread=False)
-    conn.row_factory = sqlite3.Row  # lets us access columns by name
-    return conn
+def get_database_url():
+    """Get the database URL from Streamlit Secrets or local environment."""
+    database_url = os.getenv("DATABASE_URL")
+
+    if not database_url:
+        try:
+            import streamlit as st
+            database_url = st.secrets.get("DATABASE_URL")
+        except Exception:
+            database_url = None
+
+    if not database_url:
+        raise ValueError(
+            "DATABASE_URL is missing. Configure it in Streamlit Secrets."
+        )
+
+    return database_url
 
 
-def init_db(conn: sqlite3.Connection) -> None:
-    """
-    Create the 'experiments' and 'responses' tables if they do not exist yet.
-    This is safe to call every time the app starts.
-    """
+def get_connection():
+    """Connect to the Supabase PostgreSQL database."""
+    return psycopg.connect(
+        get_database_url(),
+        row_factory=dict_row
+    )
+
+
+def init_db(conn):
+    """Create the required tables if they do not exist."""
     cursor = conn.cursor()
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS experiments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id BIGSERIAL PRIMARY KEY,
             timestamp TEXT NOT NULL,
             prompt TEXT NOT NULL,
             prompt_version TEXT NOT NULL,
             model TEXT NOT NULL,
-            temperature REAL NOT NULL,
+            temperature DOUBLE PRECISION NOT NULL,
             num_runs INTEGER NOT NULL,
-            consistency_score REAL NOT NULL,
-            avg_word_count REAL NOT NULL,
-            avg_sentence_count REAL NOT NULL,
-            avg_response_time REAL NOT NULL
+            consistency_score DOUBLE PRECISION NOT NULL,
+            avg_word_count DOUBLE PRECISION NOT NULL,
+            avg_sentence_count DOUBLE PRECISION NOT NULL,
+            avg_response_time DOUBLE PRECISION NOT NULL
         )
     """)
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS responses (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER NOT NULL,
+            id BIGSERIAL PRIMARY KEY,
+            experiment_id BIGINT NOT NULL REFERENCES experiments(id)
+                ON DELETE CASCADE,
             run_number INTEGER NOT NULL,
             response_text TEXT NOT NULL,
             word_count INTEGER NOT NULL,
             sentence_count INTEGER NOT NULL,
-            response_time REAL NOT NULL,
-            FOREIGN KEY (experiment_id) REFERENCES experiments (id)
+            response_time DOUBLE PRECISION NOT NULL
         )
     """)
 
     conn.commit()
 
 
-def save_experiment(conn: sqlite3.Connection, experiment_data: dict) -> int:
-    """
-    Save one experiment summary row into the 'experiments' table.
-    experiment_data must contain the keys used in the INSERT statement below.
-    Returns the new experiment's id (used to link individual responses to it).
-    """
+def save_experiment(conn, experiment_data: dict) -> int:
+    """Save an experiment and return its generated ID."""
     cursor = conn.cursor()
+
     cursor.execute("""
         INSERT INTO experiments (
             timestamp, prompt, prompt_version, model, temperature,
             num_runs, consistency_score, avg_word_count,
             avg_sentence_count, avg_response_time
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        RETURNING id
     """, (
         experiment_data["timestamp"],
         experiment_data["prompt"],
@@ -92,70 +102,67 @@ def save_experiment(conn: sqlite3.Connection, experiment_data: dict) -> int:
         experiment_data["avg_sentence_count"],
         experiment_data["avg_response_time"],
     ))
+
+    experiment_id = cursor.fetchone()["id"]
     conn.commit()
-    return cursor.lastrowid
+
+    return experiment_id
 
 
-def save_responses(conn: sqlite3.Connection, experiment_id: int, responses: list) -> None:
-    """
-    Save each individual run's response for a given experiment.
-    'responses' is a list of dicts, one per run, each containing:
-    run_number, response_text, word_count, sentence_count, response_time
-    """
+def save_responses(conn, experiment_id: int, responses: list) -> None:
+    """Save all individual responses belonging to an experiment."""
     cursor = conn.cursor()
-    for r in responses:
+
+    for response in responses:
         cursor.execute("""
             INSERT INTO responses (
                 experiment_id, run_number, response_text,
                 word_count, sentence_count, response_time
-            ) VALUES (?, ?, ?, ?, ?, ?)
+            ) VALUES (%s, %s, %s, %s, %s, %s)
         """, (
             experiment_id,
-            r["run_number"],
-            r["response_text"],
-            r["word_count"],
-            r["sentence_count"],
-            r["response_time"],
+            response["run_number"],
+            response["response_text"],
+            response["word_count"],
+            response["sentence_count"],
+            response["response_time"],
         ))
+
     conn.commit()
 
 
-def get_all_experiments(conn: sqlite3.Connection) -> list:
-    """
-    Return every saved experiment, most recent first, as a list of dicts.
-    Used for the 'Historical Experiments' table and the baseline dropdown.
-    """
+def get_all_experiments(conn) -> list:
+    """Return all experiments, newest first."""
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM experiments ORDER BY id DESC")
-    rows = cursor.fetchall()
-    return [dict(row) for row in rows]
+    return cursor.fetchall()
 
 
-def get_experiment_by_id(conn: sqlite3.Connection, experiment_id: int) -> dict:
-    """
-    Return a single experiment's summary row as a dict, or None if not found.
-    Used when the user picks a baseline experiment for drift analysis.
-    """
+def get_experiment_by_id(conn, experiment_id: int) -> dict:
+    """Return one experiment or None."""
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM experiments WHERE id = ?", (experiment_id,))
-    row = cursor.fetchone()
-    return dict(row) if row else None
 
-
-def get_responses_by_experiment(conn: sqlite3.Connection, experiment_id: int) -> list:
-    """
-    Return every individual response row belonging to one experiment.
-    Used in the 'Response Analysis' table.
-    """
-    cursor = conn.cursor()
     cursor.execute(
-        "SELECT * FROM responses WHERE experiment_id = ? ORDER BY run_number ASC",
+        "SELECT * FROM experiments WHERE id = %s",
         (experiment_id,)
     )
-    rows = cursor.fetchall()
-    return [dict(row) for row in rows]
+
+    return cursor.fetchone()
+
+
+def get_responses_by_experiment(conn, experiment_id: int) -> list:
+    """Return all responses for an experiment."""
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT * FROM responses
+        WHERE experiment_id = %s
+        ORDER BY run_number ASC
+    """, (experiment_id,))
+
+    return cursor.fetchall()
 
 
 def now_timestamp() -> str:
-    """Helper: current timestamp as a readable string, used when saving experiments."""
+    """Return the current readable timestamp."""
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
