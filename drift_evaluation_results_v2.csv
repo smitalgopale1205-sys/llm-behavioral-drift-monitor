@@ -1,0 +1,16 @@
+Test Case,Category,Expected,Predicted,Drift Score,Mean Similarity,Correct
+Stable_01,Stable,Stable,Stable,18.65,0.8135,True
+Stable_02,Stable,Stable,Drift,26.81,0.7319,False
+Stable_03,Stable,Stable,Drift,27.54,0.7246,False
+Stable_04,Stable,Stable,Drift,30.56,0.6944,False
+Stable_05,Stable,Stable,Stable,12.01,0.8799,True
+Minor_01,Stable,Stable,Stable,3.68,0.9632,True
+Minor_02,Stable,Stable,Stable,16.28,0.8372,True
+Minor_03,Stable,Stable,Stable,4.83,0.9517,True
+Moderate_01,Drift,Drift,Drift,38.25,0.6175,True
+Moderate_02,Drift,Drift,Drift,35.72,0.6428,True
+Moderate_03,Drift,Drift,Drift,34.64,0.6536,True
+Major_01,Drift,Drift,Drift,90.74,0.0926,True
+Major_02,Drift,Drift,Drift,92.07,0.0793,True
+Major_03,Drift,Drift,Drift,85.87,0.1413,True
+Major_04,Drift,Drift,Drift,99.71,0.0029,True

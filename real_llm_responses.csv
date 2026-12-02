@@ -1,0 +1,432 @@
+Group,Run,Response,Response Time
+Baseline,1,"**What is Machine Learning?**  
+- Machine Learning (ML) is a type of computer science that lets computers learn from data instead of being told exactly what to do.  
+- Think of it like teaching a child: you give many examples, the child sees patterns, and then can guess or decide on new, unseen situations.
+
+---
+
+## How Machine Learning Works  
+1. **Collect Data**  
+   - Gather many examples (pictures, numbers, text, etc.).  
+   - Example: 10,000 photos of cats and dogs.
+
+2. **Choose a Model**  
+   - Pick a mathematical “recipe” that can learn patterns.  
+   - Common models: decision trees, neural networks, support‑vector machines.
+
+3. **Train the Model**  
+   - Feed the data into the model.  
+   - The model adjusts its internal settings (weights) to reduce mistakes.
+
+4. **Validate & Test**  
+   - Use a separate set of data the model hasn’t seen to check how well it works.  
+   - If performance is poor, tweak the model or gather more data.
+
+5. **Deploy**  
+   - Put the trained model into a real system (app, robot, website).  
+   - The model now makes predictions or decisions on new data.
+
+---
+
+## Three Practical Real‑World Applications
+
+| # | Application | What It Does | Why It Helps |
+|---|-------------|--------------|--------------|
+| 1 | **Spam Email Filter** | Looks at words, links, and patterns in emails to decide if it’s spam or not. | Keeps your inbox clean and protects you from phishing. |
+| 2 | **Voice‑Activated Assistant (e.g., Siri, Alexa)** | Learns spoken language patterns to understand commands and answer questions. | Lets you control devices, get information, and do tasks hands‑free. |
+| 3 | **Medical Diagnosis Support** | Analyzes X‑ray or MRI images to spot tumors or diseases. | Helps doctors catch problems early and improves patient care. |
+
+---
+
+### Quick Summary
+
+- **Machine Learning** = computers that learn from examples.  
+- It follows a simple cycle: data → model → train → test → use.  
+- Real‑world uses include email filtering, voice assistants, and medical imaging—making everyday life easier and safer.",1.221003532409668
+Baseline,2,"**What is Machine Learning?**  
+- It is a way to let computers learn from examples instead of being told exactly what to do.  
+- Think of it like teaching a child: you show many pictures of cats, and after enough practice the child can spot a cat in a new picture.
+
+---
+
+### 1. How Machine Learning Works  
+| Step | What Happens | Simple Example |
+|------|--------------|----------------|
+| **Collect data** | Gather lots of real‑world examples. | Hundreds of photos of cats and dogs. |
+| **Choose a model** | Pick a mathematical “recipe” that can learn patterns. | A simple decision‑tree or a tiny neural network. |
+| **Train the model** | Show the data to the model and let it adjust its internal settings to get the right answer. | The model tweaks its numbers until it can correctly label most pictures. |
+| **Validate** | Test the model on new data it hasn’t seen yet to see how well it works. | Try the model on a fresh set of cat/dog pictures. |
+| **Deploy** | Put the trained model into a real program. | A photo‑app that automatically tags animals. |
+
+*Key idea*: The computer doesn’t follow hard‑coded rules; it finds patterns on its own.
+
+---
+
+### 2. Three Practical Real‑World Applications  
+
+| # | Application | What It Does | Why It Helps |
+|---|-------------|--------------|--------------|
+| **1. Email Spam Filters** | Learns to separate spam from legitimate mail. | Looks at words, sender address, timing, etc. | Keeps inboxes clean and saves time. |
+| **2. Movie & Music Recommendations** | Suggests shows, songs, or books you might like. | Studies what you watched or listened to and what similar users liked. | Makes discovery easier and keeps users engaged. |
+| **3. Medical Diagnosis Support** | Helps doctors spot diseases from scans or test results. | Trains on thousands of X‑ray or MRI images labeled by experts. | Speeds up diagnosis and can catch conditions early. |
+
+---
+
+### 3. Quick Recap  
+
+1. **Define the problem** – e.g., “Can we tell if an email is spam?”  
+2. **Gather data** – collect many examples.  
+3. **Pick a learning method** – a model that can find patterns.  
+4. **Train** – let the model learn from the data.  
+5. **Test & improve** – check accuracy and tweak.  
+6. **Use it** – put the model into a real app or system.
+
+Machine learning turns raw data into useful predictions or decisions, just like a smart helper that learns from experience.",1.1424627304077148
+Baseline,3,"## 1. What is Machine Learning?
+
+- **Definition**  
+  Machine Learning (ML) is a way to teach computers to do tasks by learning from data instead of being told exactly how to do them.
+
+- **Analogy**  
+  Think of a child learning to recognize animals. At first the child sees many pictures of cats and dogs, then can tell a new picture apart. ML works the same way.
+
+---
+
+## 2. How Does Machine Learning Work?
+
+1. **Collect Data**  
+   Gather many examples of the thing you want the computer to learn (e.g., photos of cats and dogs, emails labeled “spam” or “not spam”).
+
+2. **Choose a Model**  
+   Pick a mathematical recipe (called a *model*) that can find patterns in the data.  
+   *Examples:* decision trees, neural networks, support‑vector machines.
+
+3. **Train the Model**  
+   Feed the data into the model and let it adjust its internal settings (called *parameters*) so that its predictions match the known answers.  
+   *Think of it as the model “tuning” itself to get better.*
+
+4. **Validate & Test**  
+   Check the model on new data it has never seen. If it performs well, it is ready to be used.
+
+5. **Deploy & Update**  
+   Put the model into a real system (e.g., a phone app).  
+   Over time, keep feeding it new data so it stays accurate.
+
+---
+
+## 3. Three Practical Real‑World Applications
+
+| # | Application | What It Does | Why It Helps |
+|---|-------------|--------------|--------------|
+| 1 | **Spam Email Filter** | Reads each incoming email and decides if it’s spam or not. | Keeps inboxes clean and saves time. |
+| 2 | **Voice‑Activated Assistant** (e.g., Siri, Alexa) | Understands spoken commands and replies or performs actions. | Makes it easy to control devices without touching screens. |
+| 3 | **Medical Image Diagnosis** | Looks at X‑ray or MRI images to spot signs of disease (e.g., tumors). | Helps doctors detect problems early and reduces human error. |
+
+---
+
+## 4. Quick Takeaway
+
+- **Machine Learning** lets computers learn patterns from examples.  
+- It **works** by collecting data, training a model, validating it, and then using it in real life.  
+- **Real‑world uses** include spam filtering, voice assistants, and medical imaging—tools that make everyday tasks faster, smarter, and safer.",0.9927225112915039
+Baseline,4,"## What is Machine Learning?  
+**Machine Learning (ML)** is a way for computers to learn from examples instead of being told exactly what to do.  
+- Think of it like teaching a child: you give many pictures of cats and dogs, and the child learns to tell the difference.  
+- In ML, the “child” is a computer program, the pictures are **data**, and the child’s ability to make good guesses is called a **model**.
+
+---
+
+## How Does Machine Learning Work?  
+1. **Collect Data**  
+   - Gather many examples that show the problem you want solved.  
+   - Example: thousands of photos of cats and dogs.
+
+2. **Choose a Model (Algorithm)**  
+   - Pick a rule‑making system that can learn patterns.  
+   - Common choices: decision trees, neural networks, support‑vector machines.
+
+3. **Train the Model**  
+   - Feed the data to the algorithm.  
+   - The algorithm adjusts its internal settings (weights) to reduce mistakes.  
+   - It’s like a student practicing until the score improves.
+
+4. **Test the Model**  
+   - Give the model new, unseen data to see how well it predicts.  
+   - Measure accuracy, precision, recall, etc.
+
+5. **Deploy**  
+   - Put the trained model into a real application (website, phone app, robot).  
+   - It will keep making predictions on new data in the real world.
+
+---
+
+## Three Practical Real‑World Applications
+
+| # | Application | What It Does | Why It Helps |
+|---|-------------|--------------|--------------|
+| 1 | **Spam Filters in Email** | Scans incoming messages and labels spam vs. legitimate mail. | Keeps inboxes clean and protects users from phishing. |
+| 2 | **Movie/Shop Recommendations** (e.g., Netflix, Amazon) | Looks at what you’ve watched or bought before and suggests new items. | Increases user enjoyment and boosts sales. |
+| 3 | **Self‑Driving Cars** | Uses cameras, lidar, and sensors to detect roads, traffic lights, and obstacles. | Aims to reduce accidents and make travel more efficient. |
+
+---
+
+### Quick Recap
+
+- **Machine Learning** = computers learning from data.  
+- **Process**: data → model selection → training → testing → deployment.  
+- **Everyday uses**: spam detection, recommendation engines, autonomous vehicles.
+
+Feel free to ask if you’d like more detail on any part!",1.0933449268341064
+Baseline,5,"**What is Machine Learning?**  
+Machine learning (ML) is a way for computers to learn from data instead of being told every single step by a programmer.  
+- Think of it like teaching a child: you show many examples and the child learns a pattern.  
+- The computer looks at the data, finds patterns, and then uses those patterns to make predictions or decisions.
+
+---
+
+**How Does Machine Learning Work?**  
+1. **Collect Data** – Gather lots of examples (pictures, numbers, text, etc.).  
+2. **Choose a Model** – Pick a simple “recipe” (algorithm) that can learn patterns, such as a decision tree or a neural network.  
+3. **Train the Model** – Show the data to the model and let it adjust its internal settings so it fits the data well.  
+4. **Validate / Test** – Check the model on new, unseen data to see how accurate it is.  
+5. **Deploy** – Put the trained model into a real system (website, app, robot, etc.) so it can make predictions on new data.
+
+Key idea: **The model learns from experience, not from explicit rules.**
+
+---
+
+**Three Practical Real‑World Applications**
+
+| # | Application | What It Does | Why It Helps |
+|---|-------------|--------------|--------------|
+| 1 | **Movie/Shopping Recommendations** | Platforms like Netflix or Amazon suggest shows or products you might like. | Saves you time, increases customer satisfaction, and boosts sales. |
+| 2 | **Email Spam Filters** | Email services learn to spot unwanted spam and move it to the junk folder. | Keeps your inbox clean and protects you from phishing attacks. |
+| 3 | **Medical Diagnosis Assistance** | Doctors use ML to analyze X‑ray or MRI images and flag possible diseases. | Helps catch illnesses early and reduces human error. |
+
+---
+
+**Why Is It Useful?**  
+- **Speed**: Computers can process millions of examples in seconds.  
+- **Scale**: Works on huge data sets that would be impossible for a human to analyze.  
+- **Adaptability**: Models can improve over time as more data becomes available.
+
+In short, machine learning lets computers learn from data, find patterns, and make useful decisions—making many everyday tools smarter and more efficient.",0.9963607788085938
+Current,1,"## What is Machine Learning?
+
+Machine Learning (ML) is a way to let computers learn from data instead of being told exactly what to do.  
+Think of it like teaching a child: you show many examples, and the child learns the pattern so that it can guess correctly on new examples.
+
+---
+
+## How Does It Work?
+
+| Step | What Happens | Simple Example |
+|------|--------------|----------------|
+| **1. Gather data** | Collect many examples of what you want the computer to learn. | All emails you have received. |
+| **2. Choose a model** | Pick a “recipe” that will find patterns in the data. | A decision‑tree that splits data into “spam” or “not spam”. |
+| **3. Train the model** | Show the model the data and let it adjust its internal settings so it makes the best predictions. | The model looks at many emails, learns what words usually appear in spam. |
+| **4. Test the model** | Check how well it works on new data it hasn’t seen yet. | Give the model 10 new emails and see if it correctly tags spam. |
+| **5. Use the model** | Apply it to real‑world data to get predictions or decisions. | The email program automatically moves new spam emails to the junk folder. |
+
+Key ideas:
+
+* **Data** – the information you feed in.
+* **Learning** – the computer changes its internal numbers to fit the data.
+* **Prediction** – after learning, it can guess on new, unseen data.
+
+---
+
+## Three Practical Real‑World Applications
+
+1. **Spam Filtering (Email)**  
+   *What it does:* Detects unwanted emails and moves them to a junk folder.  
+   *Why it matters:* Saves time and keeps inboxes safe from phishing attacks.
+
+2. **Recommendation Systems (Streaming & Shopping)**  
+   *What it does:* Suggests movies, songs, or products you might like based on what you and others have liked before.  
+   *Why it matters:* Makes browsing easier and increases customer satisfaction.
+
+3. **Medical Diagnosis Assistance**  
+   *What it does:* Analyzes medical images (e.g., X‑rays, MRIs) or patient data to flag possible diseases.  
+   *Why it matters:* Helps doctors spot problems early and speeds up treatment decisions.
+
+---
+
+### Quick Summary
+
+* **Machine Learning** = teaching computers from examples.  
+* It works by collecting data → training a model → testing → using the model.  
+* Real‑world uses include spam filters, recommendation engines, and medical diagnostics.  
+
+With ML, computers become smarter by learning patterns, just like we learn from experience.",1.1183784008026123
+Current,2,"## What is Machine Learning?
+
+**Machine Learning (ML)** is a way for computers to learn from experience—just like people learn from practice—without being told every single rule.  
+Instead of writing a long list of “if‑then” instructions, we give the computer lots of examples, and it figures out patterns on its own.
+
+---
+
+## How Machine Learning Works (in three simple steps)
+
+| Step | What Happens | Example |
+|------|--------------|---------|
+| **1. Gather Data** | Collect many examples that show the problem you want to solve. | Hundreds of pictures of cats and dogs. |
+| **2. Teach the Model** | Show the computer the data and let it try to guess the answer. Then tell it how wrong it was and let it adjust. Repeat many times. | Computer guesses “cat” or “dog” for each picture, learns from mistakes, and slowly gets better. |
+| **3. Use the Model** | Once the computer is good enough, give it new, unseen data and let it make predictions or decisions. | Show it a new picture; it says “cat” or “dog.” |
+
+- **Model**: The “brain” that holds the learned rules (often a mathematical function).  
+- **Training**: The process of teaching the model by showing data and correcting errors.  
+- **Prediction**: What the model does after training—e.g., classifying a new image.
+
+---
+
+## Three Practical Real‑World Applications
+
+1. **Email Spam Filters**  
+   - **Problem**: Millions of unwanted emails every day.  
+   - **How ML Helps**: Learns from thousands of spam and non‑spam emails to spot the words, patterns, and sender habits that usually mean “spam.”  
+   - **Result**: Keeps most spam out of your inbox automatically.
+
+2. **Movie & Product Recommendations**  
+   - **Problem**: Finding something you’ll like in a huge catalog.  
+   - **How ML Helps**: Looks at what you and similar users have watched or bought, finds patterns, and suggests items you probably want.  
+   - **Result**: Services like Netflix, Amazon, and Spotify show you new shows, books, or songs you’ll enjoy.
+
+3. **Self‑Driving Cars**  
+   - **Problem**: A car must understand its surroundings and make safe driving decisions.  
+   - **How ML Helps**: Trains on millions of driving videos and sensor data to recognize roads, traffic lights, pedestrians, and obstacles.  
+   - **Result**: Autonomous vehicles can navigate cities, avoid collisions, and obey traffic rules without human input.
+
+---
+
+### Quick Recap
+
+- **Machine Learning** = computers learn from data instead of explicit instructions.  
+- **Process**: collect data → train a model → use the model.  
+- **Real‑world uses**: spam filtering, recommendations, self‑driving cars (and many more).
+
+Feel free to ask if you’d like examples of other applications or a deeper dive into how the math works!",1.1298346519470215
+Current,3,"## 1. What Is Machine Learning?
+
+Machine learning (ML) is a way for computers to learn from data instead of being told exactly what to do.  
+- Think of it like teaching a child: you show many pictures of cats, and the child learns to recognize a new cat later.  
+- The computer does the same: it looks at lots of examples, notices patterns, and then uses those patterns to make decisions or predictions.
+
+## 2. How Does Machine Learning Work?
+
+1. **Collect Data** – Gather many examples that show what you want the computer to learn (e.g., pictures of cats and dogs, emails that are spam or not spam).
+2. **Choose a Model** – Pick a simple “recipe” that can learn from the data. A common choice is a “neural network,” which is a series of connected math functions.
+3. **Train the Model** – Show the model the data and let it adjust its internal settings so that its predictions match the known answers.  
+   - The model starts wrong, tries again, and each time it gets a little better.
+4. **Test the Model** – Give the model new data it hasn’t seen before to see how well it works.  
+5. **Deploy** – Use the trained model in a real application (e.g., an email filter, a recommendation engine).
+
+### Key Points in Simple Terms
+
+| Step | What Happens | Why It Matters |
+|------|--------------|----------------|
+| Data | You give examples. | The model needs examples to learn. |
+| Training | The model tweaks itself. | It learns patterns. |
+| Testing | Check accuracy on new data. | Ensures it works outside training. |
+| Deployment | Use it in the real world. | Provides useful predictions. |
+
+## 3. Three Practical Real‑World Applications
+
+| # | Application | How ML Helps | Example |
+|---|-------------|--------------|---------|
+| 1 | **Spam Email Filtering** | ML learns which words and patterns usually appear in spam. | Your inbox shows only legitimate messages; spam gets moved to a separate folder. |
+| 2 | **Movie or Product Recommendations** | ML looks at what you and others liked before to suggest new items. | Netflix recommends shows you might enjoy; Amazon suggests products you may buy. |
+| 3 | **Self‑Driving Cars** | ML processes camera and sensor data to recognize roads, signs, and obstacles. | A car can drive from point A to B while avoiding pedestrians and obeying traffic rules. |
+
+---
+
+### Quick Recap
+
+- **Machine Learning** = teaching computers by example.  
+- **Process**: collect data → choose a model → train → test → deploy.  
+- **Real‑world use**: spam filters, recommendations, autonomous vehicles, and many more.
+
+That’s the basics—no heavy math needed, just a clear idea of how computers learn from experience!",0.970428466796875
+Current,4,"**What is Machine Learning?**  
+- Machine Learning (ML) is a way to let computers learn from examples instead of being told exactly what to do.  
+- Think of it like teaching a child: you show many pictures of cats and dogs, and the child learns to tell the difference on their own.
+
+---
+
+**How Does It Work?**  
+1. **Collect Data** – Gather many examples (images, numbers, text, etc.).  
+2. **Teach the Computer** – Use the data to train a *model* (a mathematical recipe). The model looks for patterns that separate the examples.  
+3. **Check Accuracy** – Test the model on new data it hasn’t seen to see how well it predicts.  
+4. **Improve** – If the model makes mistakes, tweak it (more data, different settings) and train again.  
+5. **Use It** – Once it’s good enough, put the model into an app or system so it can make predictions on new, real‑world data.
+
+---
+
+**Three Practical Real‑World Applications**
+
+| # | Application | How ML Helps |
+|---|-------------|--------------|
+| 1 | **Email Spam Filters** | The model learns from thousands of emails labeled “spam” or “not spam.” It then scores new emails and moves the spam ones to the junk folder automatically. |
+| 2 | **Recommendation Engines** | Streaming services (Netflix, Spotify) and online shops (Amazon) use ML to look at what you’ve watched or bought before and suggest new movies, songs, or products you’ll like. |
+| 3 | **Self‑Driving Cars** | Cameras and sensors collect data about roads, other cars, and pedestrians. ML models learn to recognize these objects and decide how to steer, brake, and accelerate safely. |
+
+---
+
+**In a nutshell**  
+- ML = teaching computers by examples.  
+- Steps: data → train → test → improve → use.  
+- It powers everyday tools from email, shopping, to autonomous vehicles.",1.0700478553771973
+Current,5,"**What is Machine Learning?**  
+Machine Learning (ML) is a type of computer technology that lets a computer learn from data instead of being told exactly what to do.  
+- Think of it as teaching a child by showing many examples.  
+- The computer looks for patterns and uses those patterns to make predictions or decisions on new data.
+
+---
+
+### How Does Machine Learning Work?  
+
+1. **Collect Data**  
+   - Gather many examples of what you want the computer to learn.  
+   - Example: photos of cats and dogs, customer purchase histories, or sensor readings from a factory.
+
+2. **Prepare the Data**  
+   - Clean the data (remove mistakes, fill missing values).  
+   - Put it into a format the computer can read (numbers, tables, etc.).
+
+3. **Choose a Model**  
+   - A “model” is a mathematical recipe that will find patterns.  
+   - Common models: decision trees, neural networks, support‑vector machines.
+
+4. **Train the Model**  
+   - Feed the data to the model.  
+   - The model adjusts its internal settings (weights) to reduce mistakes.
+
+5. **Test / Validate**  
+   - Give the model new data it hasn’t seen before.  
+   - Check how well it predicts or classifies.
+
+6. **Deploy**  
+   - Put the trained model into a real system so it can make decisions or give advice automatically.
+
+7. **Update**  
+   - As new data arrives, retrain or fine‑tune the model so it stays accurate.
+
+---
+
+### Three Practical Real‑World Applications
+
+| # | Application | What It Does | Why It Matters |
+|---|-------------|--------------|----------------|
+| 1 | **Recommendation Systems** (e.g., Netflix, Amazon) | Suggests movies, books, or products you might like. | Increases customer satisfaction and sales by showing relevant choices. |
+| 2 | **Image Recognition** (e.g., facial ID on phones, medical imaging) | Identifies objects, people, or diseases in pictures. | Helps doctors spot tumors early or unlock phones quickly and securely. |
+| 3 | **Predictive Maintenance** (e.g., factories, airlines) | Anticipates when machines or parts will fail. | Saves money by fixing problems before they cause costly breakdowns. |
+
+---
+
+### Quick Summary
+
+- **Machine Learning**: Computers learn from examples, not explicit rules.  
+- **Process**: Collect data → Prepare → Choose model → Train → Test → Deploy → Update.  
+- **Real‑World Uses**: Recommending products, recognizing images, predicting equipment failure, and many more.
+
+That’s the core idea of how machine learning works and why it’s useful today!",1.1459686756134033
